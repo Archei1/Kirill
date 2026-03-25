@@ -1,0 +1,837 @@
+/* ФИН МОСТ — четыре экрана по макету */
+
+:root {
+  --bg: #000000;
+  --white: #ffffff;
+  --orange: #ff6a00;
+  --orange-dim: rgba(255, 106, 0, 0.42);
+  --text-body: rgba(255, 255, 255, 0.9);
+  --text-muted: rgba(255, 255, 255, 0.76);
+  /* Одна система отступов как в макете (~128px на 1920) */
+  --pad-x: max(1.25rem, min(6.67vw, 8rem));
+  --maxw: 1200px;
+  --bar-w: 2px;
+  --bar-gap: 1.125rem;
+  --section-y: clamp(3.5rem, 10vh, 6.5rem);
+  --font-display: "ALS Gorizont 2.1", "Montserrat", system-ui, sans-serif;
+  --font-body: "Evolventa", "Inter", system-ui, sans-serif;
+  /* Макет: широкий капс (Druk Wide Cyr); на вебе — Unbounded + узкий запасной стек */
+  --font-logo: "Druk Wide Cyr", "Unbounded", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.svg-assets {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.text-white {
+  color: var(--white);
+}
+
+.accent {
+  color: var(--orange);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.display-sm {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.body-text {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.55;
+  font-weight: 400;
+  color: var(--text-body);
+}
+
+.body-text--lg {
+  font-size: clamp(1.1rem, 1.65vw, 1.5rem);
+  line-height: 1.45;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-left: var(--pad-x);
+  padding-right: var(--pad-x);
+  position: relative;
+  z-index: 5;
+}
+
+/* ---------- Экраны ---------- */
+.screen {
+  position: relative;
+  background: var(--bg);
+}
+
+.screen:not(.screen--hero) {
+  overflow: hidden;
+}
+
+.screen__decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Hero: контент остаётся поверх, а fade делаем через mask-image */
+.screen--hero .screen__decor {
+  isolation: isolate;
+}
+
+/* Hero: fade делаем маской (как в макете) */
+.decor-hero-img {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  /* лендинг: целая иллюстрация без жёсткого cover; чёрный фон PNG сливается с --bg */
+  right: min(8vw, 6rem);
+  bottom: clamp(14vh, 22vh, 32vh);
+  width: min(82vw, 1080px);
+  max-width: 100%;
+  height: auto;
+  display: block;
+  opacity: 1;
+  transform: rotate(-5deg);
+  transform-origin: 92% 96%;
+  filter: brightness(0.38) contrast(1.1);
+
+  -webkit-mask-image: radial-gradient(
+      circle at 72% 52%,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.92) 48%,
+      rgba(0, 0, 0, 0.55) 74%,
+      rgba(0, 0, 0, 0.18) 90%,
+      rgba(0, 0, 0, 0) 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 1) 50%,
+      rgba(0, 0, 0, 0.82) 78%,
+      rgba(0, 0, 0, 0.35) 92%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  -webkit-mask-composite: destination-in;
+
+  -webkit-mask-repeat: no-repeat;
+
+  mask-image: radial-gradient(
+      circle at 72% 52%,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.92) 48%,
+      rgba(0, 0, 0, 0.55) 74%,
+      rgba(0, 0, 0, 0.18) 90%,
+      rgba(0, 0, 0, 0) 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 1) 50%,
+      rgba(0, 0, 0, 0.82) 78%,
+      rgba(0, 0, 0, 0.35) 92%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  mask-composite: intersect;
+  mask-repeat: no-repeat;
+}
+
+.decor-currency {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url('assets/decor/hero-currencies.png');
+  background-repeat: no-repeat;
+}
+
+.decor-currency--rub-about {
+  width: min(50vw, 750px);
+  height: min(50vw, 750px);
+  right: -5vw;
+  bottom: -15vh;
+  opacity: 0.8;
+  background-size: 255% auto;
+  background-position: 91% 36%;
+  filter: brightness(0.6) contrast(1.1);
+}
+
+/* Моб./планшет: ₽ внутри секции, иначе overflow:hidden схлопывает «уезд» вниз с bottom:-… */
+@media (max-width: 899px) {
+  .screen--about .decor-currency--rub-about {
+    width: min(56vw, 280px);
+    height: min(56vw, 280px);
+    /* right — расстояние от правого края секции: чем больше, тем левее блок */
+    right: calc(var(--pad-x) + 1.65rem);
+    /* максимально вниз: низ ₽ слегка клипуется, $/остаток — под секцией */
+    bottom: clamp(-4.95rem, -5.65vw, -0.92rem);
+    top: auto;
+    opacity: 0.7;
+    background-size: 252% auto;
+    /* чуть меньше X — кадр спрайта левее, без визуального ухода ₽ вправо */
+    background-position: 86.5% 25%;
+    filter: brightness(0.58) contrast(1.08);
+  }
+}
+
+/* $ в блоке «Для кого»: под текстом (absolute), не в потоке */
+.decor-currency--usd-list {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.82;
+  overflow: visible;
+  transform: rotate(-24deg);
+  transform-origin: 50% 50%;
+}
+
+.container--audience {
+  position: relative;
+}
+
+.audience-usd-decor {
+  width: min(640px, 66vw);
+  max-width: min(72%, 680px);
+  top: clamp(3.25rem, 15vh, 8rem);
+  /* к краю окна: половина «полей» центрированного контейнера + лёгкий отступ от края */
+  right: calc((100vw - 100%) / -2 + clamp(0.12rem, 0.42vw, 0.65rem));
+  bottom: auto;
+  left: auto;
+}
+
+.decor-currency--usd-list .decor-usd__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: brightness(0.94) contrast(1.18);
+}
+
+/* ---------- Hero: сетка как в макете (слева заголовок + логотип, справа текст на всю высоту) ---------- */
+.screen--hero {
+  overflow-x: visible;
+  overflow-y: visible;
+  min-height: 100vh;
+  min-height: 100dvh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--section-y) + 0.75rem) 0 var(--section-y);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "title"
+    "aside"
+    "logo";
+  row-gap: clamp(1.75rem, 4vw, 2.5rem);
+  column-gap: clamp(1.75rem, 3.5vw, 3rem);
+  align-items: start;
+}
+
+.hero-title {
+  grid-area: title;
+  font-size: clamp(2rem, 4.8vw, 4.75rem);
+  line-height: 1.02;
+  max-width: 16ch;
+}
+
+.hero-title > span {
+  display: block;
+}
+
+.hero-aside {
+  grid-area: aside;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: var(--bar-gap);
+  width: 100%;
+  max-width: 36rem;
+}
+
+.hero-logo {
+  grid-area: logo;
+}
+
+/* «ФИН МОСТ» строго под мостом: узкая ячейка + подпись по ширине знака */
+.hero-logo .logo-finmost {
+  width: fit-content;
+  max-width: 100%;
+}
+
+@media (max-width: 1023px) {
+  .hero-logo {
+    justify-self: start;
+    width: max-content;
+    max-width: 100%;
+  }
+
+  .hero-logo .logo-finmost__wordmark {
+    width: var(--logo-mark-w);
+    max-width: var(--logo-mark-w);
+    align-self: center;
+    text-align: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.82fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "title aside"
+      "logo  aside";
+    align-items: start;
+  }
+
+  .hero-aside {
+    max-width: none;
+    padding-top: 0.28em;
+  }
+
+  .hero-logo {
+    align-self: end;
+    justify-self: start;
+    margin-top: clamp(2.5rem, 8vh, 5rem);
+  }
+}
+
+.vbar {
+  width: var(--bar-w);
+  flex-shrink: 0;
+  background: var(--orange);
+  border-radius: 1px;
+  align-self: stretch;
+  min-height: 4.5rem;
+}
+
+.vbar--short {
+  min-height: 2.5rem;
+}
+
+/* ---------- Логотип: ширина подписи = ширина «моста» (по пропорции SVG 1015×398 и высоте знака) ---------- */
+.logo-finmost {
+  --logo-mark-cap: 353px;
+  --logo-mark-max-h: 78.88px;
+  /* геометрическая ширина знака при ограничении по высоте, не шире макетного cap */
+  --logo-mark-w: min(var(--logo-mark-cap), calc(var(--logo-mark-max-h) * 1015 / 398));
+  /* как на макете слайдов: строка чуть уже полной ширины знака, но чуть шире «ядра» перекладины */
+  --logo-bar-w: calc(var(--logo-mark-w) * 948 / 1015);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: auto;
+  max-width: min(100%, 353px);
+}
+
+.logo-finmost--sm {
+  --logo-mark-cap: 181px;
+  --logo-mark-max-h: 39.47px;
+  max-width: min(100%, 181px);
+  margin-top: 0;
+}
+
+.logo-finmost__figure {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: var(--logo-mark-w);
+  height: var(--logo-mark-max-h);
+  margin-inline: 0;
+  overflow: visible;
+  line-height: 0;
+}
+
+.logo-finmost__mark {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.logo-finmost__wordmark {
+  box-sizing: border-box;
+  margin-top: 4px;
+  align-self: center;
+  font-family: var(--font-logo);
+  font-weight: 700;
+  width: var(--logo-bar-w);
+  /* кегль от ширины именно перекладины, не всего viewBox */
+  font-size: clamp(0.625rem, calc(var(--logo-bar-w) / 7.08), 1.95rem);
+  letter-spacing: -0.018em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-align: center;
+  min-width: 0;
+  max-width: var(--logo-bar-w);
+  white-space: nowrap;
+}
+
+.logo-finmost--sm .logo-finmost__wordmark {
+  margin-top: 3px;
+  font-size: clamp(0.5rem, calc(var(--logo-bar-w) / 7.08), 0.96rem);
+}
+
+.logo-finmost--light .logo-finmost__wordmark {
+  color: var(--white);
+}
+
+.screen-foot {
+  margin-top: clamp(3.5rem, 10vw, 6rem);
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+/* ---------- About ---------- */
+.screen--about {
+  padding: var(--section-y) 0;
+}
+
+.about-head {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem 2.5rem;
+  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .about-head {
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+    align-items: start;
+  }
+}
+
+.about-head .display {
+  font-size: clamp(2rem, 4.8vw, 4.75rem);
+  line-height: 1.05;
+}
+
+.about-lead {
+  max-width: 28rem;
+  padding-top: 0.2em;
+  color: var(--text-muted);
+}
+
+@media (min-width: 900px) {
+  .about-lead {
+    max-width: 22rem;
+  }
+}
+
+.about-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+@media (min-width: 900px) {
+  .about-cols {
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+}
+
+.about-col .display-sm {
+  font-size: clamp(1.85rem, 4vw, 3.75rem);
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+
+.about-body {
+  display: flex;
+  flex-direction: row;
+  gap: var(--bar-gap);
+  align-items: stretch;
+}
+
+.about-body .body-text {
+  flex: 1;
+  min-width: 0;
+  font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+}
+
+/* ---------- Audience ---------- */
+.screen--audience {
+  padding: var(--section-y) 0;
+  overflow-x: visible;
+  overflow-y: visible;
+}
+
+.audience-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: min(72vh, 820px);
+  min-width: 0;
+  gap: 0;
+}
+
+.audience-copy {
+  min-width: 0;
+}
+
+.audience-foot {
+  margin-top: auto;
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.audience-copy > .display {
+  font-size: clamp(2rem, 4.8vw, 4.75rem);
+  line-height: 1.05;
+  margin-bottom: clamp(1.35rem, 2.5vw, 2rem);
+  max-width: 16ch;
+}
+
+@media (max-width: 899px) {
+  .audience-usd-decor {
+    width: min(76vw, 380px);
+    max-width: 58%;
+    top: clamp(5rem, 18vh, 9.75rem);
+    right: calc((100vw - 100%) / -2 + clamp(0.08rem, 0.38vw, 0.5rem));
+    opacity: 0.68;
+  }
+}
+
+.audience-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 42rem;
+}
+
+.audience-list li {
+  position: relative;
+  padding: clamp(1.15rem, 2vw, 1.75rem) 0;
+  font-size: clamp(1.15rem, 2.2vw, 2rem);
+  line-height: 1.3;
+}
+
+.audience-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    var(--orange) 14%,
+    var(--orange-dim) 38%,
+    transparent 78%
+  );
+}
+
+.audience-list li:last-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    var(--orange) 14%,
+    var(--orange-dim) 38%,
+    transparent 78%
+  );
+}
+
+/* ---------- CTA ---------- */
+.screen--cta {
+  position: relative;
+  min-height: min(92vh, 980px);
+  padding: clamp(3.5rem, 10vh, 6.5rem) 0 var(--section-y);
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Виньетка: максимум затемнения в правом нижнем углу, к левому верху растворяется */
+.cta-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 135% 125% at 100% 100%,
+    rgba(0, 0, 0, 0.82) 0%,
+    rgba(0, 0, 0, 0.48) 38%,
+    rgba(0, 0, 0, 0.18) 62%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.container--cta {
+  flex: 1;
+}
+
+.cta-main {
+  width: 100%;
+  max-width: 40rem;
+}
+
+.cta-title {
+  font-size: clamp(2rem, 4.8vw, 4.75rem);
+  line-height: 1.08;
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+.cta-desc {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: var(--bar-gap);
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.cta-desc .body-text {
+  color: var(--white);
+}
+
+.cta-phone {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.cta-phone__icon {
+  width: clamp(1.5rem, 2.2vw, 1.85rem);
+  height: clamp(1.5rem, 2.2vw, 1.85rem);
+  flex-shrink: 0;
+  color: var(--orange);
+}
+
+.phone-link {
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: 0.02em;
+}
+
+.phone-link:hover {
+  color: var(--orange);
+}
+
+/* CTA: полутон как на макете */
+.cta-watermark {
+  position: absolute;
+  right: -5vw;
+  bottom: -5vh;
+  width: min(65vw, 1000px);
+  pointer-events: none;
+  z-index: 0;
+  line-height: 0;
+}
+
+/* Затемнение именно поверх растра (угол макета), не зависит от flex/псевдо секции */
+.cta-watermark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 110% 110% at 100% 100%,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.42) 45%,
+    rgba(0, 0, 0, 0) 72%
+  );
+}
+
+.cta-watermark__raster {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  opacity: 0.6;
+  filter: brightness(1) contrast(1);
+}
+
+/* ---------- Телефоны ---------- */
+@media (max-width: 639px) {
+  :root {
+    --pad-x: max(1rem, 4.5vw);
+    --section-y: clamp(2rem, 7vh, 3.5rem);
+    --bar-gap: 0.875rem;
+  }
+
+  .hero-title {
+    max-width: none;
+    font-size: clamp(1.6rem, 8.5vw, 2.65rem);
+  }
+
+  .hero-grid {
+    row-gap: 1.35rem;
+  }
+
+  .body-text {
+    font-size: clamp(0.92rem, 3.9vw, 1.08rem);
+  }
+
+  .body-text--lg {
+    font-size: clamp(1rem, 4.2vw, 1.2rem);
+  }
+
+  .about-head .display,
+  .audience-copy > .display {
+    font-size: clamp(1.65rem, 8vw, 2.75rem);
+  }
+
+  .about-col .display-sm {
+    font-size: clamp(1.5rem, 7vw, 2.5rem);
+  }
+
+  .audience-list li {
+    font-size: clamp(1rem, 4.2vw, 1.35rem);
+    padding: 1rem 0;
+  }
+
+  .cta-title {
+    font-size: clamp(1.65rem, 8vw, 2.75rem);
+  }
+
+  .phone-link {
+    font-size: clamp(1.15rem, 5.5vw, 1.65rem);
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .cta-phone {
+    flex-wrap: wrap;
+  }
+
+  .logo-finmost {
+    --logo-mark-cap: 303px;
+    --logo-mark-max-h: min(78.88px, 23vw);
+    max-width: min(100%, 303px);
+  }
+
+  .logo-finmost--sm {
+    --logo-mark-cap: 156px;
+    --logo-mark-max-h: min(39.47px, 11.8vw);
+    max-width: min(100%, 156px);
+  }
+
+  .logo-finmost__wordmark {
+    margin-top: 4px;
+  }
+
+  .logo-finmost--sm .logo-finmost__wordmark {
+    margin-top: 3px;
+  }
+
+  .decor-hero-img {
+    width: min(96vw, 620px);
+    max-width: 100%;
+    height: auto;
+    right: min(2vw, 0.5rem);
+    bottom: clamp(10vh, 18vh, 26vh);
+    opacity: 1;
+    filter: brightness(0.42) contrast(1.1);
+    transform-origin: 86% 90%;
+  }
+
+  .container--audience .audience-usd-decor {
+    width: min(72vw, 400px);
+    max-width: 58%;
+    top: clamp(4.5rem, 16vh, 9rem);
+    right: calc((100vw - 100%) / -2 + clamp(0.06rem, 0.35vw, 0.45rem));
+    opacity: 0.74;
+  }
+
+  .cta-watermark__raster {
+    max-width: none;
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 768px) {
+  .screen--cta {
+    flex-direction: column;
+  }
+
+  .container--cta {
+    order: 1;
+    width: 100%;
+  }
+
+  /* полутон «ФИН МОСТ» по центру низа экрана, как в макете */
+  .cta-watermark {
+    position: absolute;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: clamp(-2vh, 0vh, 2vh);
+    width: min(88vw, 480px);
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .cta-watermark__raster {
+    max-width: none;
+    opacity: 0.5;
+  }
+
+  /* градиент затемнения остаётся от угла картинки (правый низ растрового блока) */
+  .cta-watermark::after {
+    background: radial-gradient(
+      ellipse 100% 100% at 100% 100%,
+      rgba(0, 0, 0, 0.82) 0%,
+      rgba(0, 0, 0, 0.4) 48%,
+      rgba(0, 0, 0, 0) 68%
+    );
+  }
+}

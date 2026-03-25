@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- GitHub Pages: без завершающего / в URL относительные пути ломаются (CSS и assets → 404, «сжатый» голый HTML) -->
+  <script>
+    (function () {
+      try {
+        if (!location.hostname.endsWith(".github.io")) return;
+        var parts = location.pathname.split("/").filter(Boolean);
+        if (!parts.length) return;
+        var el = document.createElement("base");
+        el.href = "/" + parts[0] + "/";
+        var vp = document.querySelector('meta[name="viewport"]');
+        if (vp) vp.insertAdjacentElement("afterend", el);
+        else document.head.insertBefore(el, document.head.firstChild);
+      } catch (e) {}
+    })();
+  </script>
+  <title>ФИН МОСТ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500&family=Montserrat:wght@700;800;900&family=Roboto+Condensed:wght@700&family=Unbounded:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=19" />
+</head>
+<body>
+  <svg class="svg-assets" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Halftone точек: чуть менее равномерно, ближе к "зернистому" макету -->
+      <pattern id="ht" width="4" height="4" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="0.95" fill="#e8eaef" fill-opacity="0.24" />
+        <circle cx="1.15" cy="1.25" r="0.45" fill="#e8eaef" fill-opacity="0.14" />
+        <circle cx="2.8" cy="1.7" r="0.35" fill="#e8eaef" fill-opacity="0.11" />
+      </pattern>
+      <pattern id="ht-soft" width="4" height="4" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="0.75" fill="#d4d8e0" fill-opacity="0.16" />
+        <circle cx="1.35" cy="2.2" r="0.45" fill="#d4d8e0" fill-opacity="0.09" />
+      </pattern>
+      <pattern id="ht-fine" width="3" height="3" patternUnits="userSpaceOnUse">
+        <circle cx="1.5" cy="1.5" r="0.55" fill="#dce0e8" fill-opacity="0.2" />
+        <circle cx="0.95" cy="2.1" r="0.35" fill="#dce0e8" fill-opacity="0.12" />
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- Экран 1 -->
+  <section class="screen screen--hero">
+    <div class="screen__decor" aria-hidden="true">
+      <img
+        class="decor-hero-img"
+        src="assets/decor/hero-currencies.png"
+        alt=""
+        decoding="async"
+      />
+    </div>
+    <div class="container">
+      <div class="hero-grid">
+        <h1 class="display hero-title">
+          <span class="text-white">Комплексные</span>
+          <span class="accent">финансовые</span>
+          <span class="accent">решения</span>
+          <span class="text-white">для платежей</span>
+        </h1>
+        <aside class="hero-aside">
+          <div class="vbar" aria-hidden="true"></div>
+          <p class="body-text">
+            Стабильные решения для платежей в рублях, иностранных валютах и криптоактивах, включая платежи за товары, услуги, приобретение недвижимости, пополнение средств иностранных компаний и личных счетов
+          </p>
+        </aside>
+        <div class="logo-finmost logo-finmost--light hero-logo" role="group" aria-label="ФИН МОСТ">
+          <div class="logo-finmost__figure">
+            <img class="logo-finmost__mark" src="assets/logo-finmost-mark-white.svg" alt="" width="1015" height="398" decoding="async" />
+          </div>
+          <span class="logo-finmost__wordmark" aria-hidden="true">ФИН МОСТ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Экран 2 -->
+  <section class="screen screen--about" id="about">
+    <div class="screen__decor" aria-hidden="true">
+      <div class="decor-currency decor-currency--rub-about" aria-hidden="true"></div>
+    </div>
+    <div class="container">
+      <header class="about-head">
+        <h2 class="display accent">Кто мы?</h2>
+        <p class="body-text about-lead">
+          Российская финтех-платформа с 8-летним опытом в комплексных финансовых решениях
+        </p>
+      </header>
+      <div class="about-cols">
+        <div class="about-col">
+          <h3 class="display-sm text-white">B2B</h3>
+          <div class="about-body">
+            <div class="vbar vbar--short"></div>
+            <p class="body-text">
+              Мы помогаем компаниям быстро и безопасно рассчитываться с контрагентами по всему миру. Без открытия местных юрлиц, без сложного комплаенса на вашей стороне, с прозрачной ценой и понятным SLA по срокам.
+            </p>
+          </div>
+        </div>
+        <div class="about-col">
+          <h3 class="display-sm text-white">B2C</h3>
+          <div class="about-body">
+            <div class="vbar vbar--short"></div>
+            <p class="body-text">
+              Мы помогаем физ лицам безопасно рассчитываться с контрагентами по всему миру, организовывать перемещение наличных между странами и оплачивать счета через AliPay и другие локальные платёжные системы.
+            </p>
+          </div>
+        </div>
+      </div>
+      <footer class="screen-foot">
+        <div class="logo-finmost logo-finmost--light logo-finmost--sm" role="group" aria-label="ФИН МОСТ">
+          <div class="logo-finmost__figure">
+            <img class="logo-finmost__mark" src="assets/logo-finmost-mark-white.svg" alt="" width="1015" height="398" decoding="async" />
+          </div>
+          <span class="logo-finmost__wordmark" aria-hidden="true">ФИН МОСТ</span>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Экран 3 -->
+  <section class="screen screen--audience" id="audience">
+    <div class="container container--audience">
+      <div class="decor-currency--usd-list audience-usd-decor" aria-hidden="true">
+        <svg class="decor-usd__svg" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" focusable="false" overflow="visible">
+          <defs>
+            <!-- Чуть крупнее точка под большой кегль -->
+            <pattern id="decor-usd-ht" width="5" height="5" patternUnits="userSpaceOnUse">
+              <circle cx="2.5" cy="2.5" r="1.1" fill="#e8eaef" fill-opacity="0.27" />
+              <circle cx="1.35" cy="1.4" r="0.5" fill="#e8eaef" fill-opacity="0.15" />
+              <circle cx="3.55" cy="3.6" r="0.42" fill="#e8eaef" fill-opacity="0.12" />
+            </pattern>
+          </defs>
+          <!-- Archivo Black: плотный «плакатный» $; Unbounded 900 — запас с тем же весом -->
+          <text
+            class="decor-usd__glyph"
+            x="218"
+            y="312"
+            text-anchor="middle"
+            font-family="Archivo Black, Arial Black, Unbounded, Montserrat, system-ui, sans-serif"
+            font-weight="400"
+            font-size="352"
+            letter-spacing="-0.13em"
+            fill="url(#decor-usd-ht)"
+          >$</text>
+        </svg>
+      </div>
+      <div class="audience-inner">
+        <div class="audience-copy">
+          <h2 class="display accent">Для кого наш сервис</h2>
+          <ul class="audience-list body-text">
+            <li>Импортёры и экспортеры</li>
+            <li>E-commerce и маркетплейс-продавцы</li>
+            <li>IT-компании, аутсорс/аутстафф</li>
+            <li>Предприниматели, которым нужна быстрая ликвидность между странами</li>
+            <li>Потребители товаров из других стран</li>
+          </ul>
+        </div>
+        <footer class="screen-foot audience-foot">
+          <div class="logo-finmost logo-finmost--light logo-finmost--sm" role="group" aria-label="ФИН МОСТ">
+            <div class="logo-finmost__figure">
+              <img class="logo-finmost__mark" src="assets/logo-finmost-mark-white.svg" alt="" width="1015" height="398" decoding="async" />
+            </div>
+            <span class="logo-finmost__wordmark" aria-hidden="true">ФИН МОСТ</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- Экран 4 -->
+  <section class="screen screen--cta" id="contact">
+    <div class="cta-watermark" aria-hidden="true">
+      <img
+        class="cta-watermark__raster"
+        src="assets/decor/cta-finmost-halftone.png"
+        alt=""
+        decoding="async"
+      />
+    </div>
+    <div class="cta-vignette" aria-hidden="true"></div>
+    <div class="container container--cta">
+      <div class="cta-main">
+        <h2 class="display accent cta-title">
+          Ваша задача —<br />наше решение
+        </h2>
+        <div class="cta-desc">
+          <div class="vbar"></div>
+          <p class="body-text body-text--lg">
+            Отправьте нам краткое описание вашей задачи — мы вернёмся с конкретным предложением по маршруту, срокам и комиссии
+          </p>
+        </div>
+        <div class="cta-phone">
+          <svg class="cta-phone__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+          </svg>
+          <a class="display phone-link" href="tel:+79332777118">+7 933 277 71 18</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
